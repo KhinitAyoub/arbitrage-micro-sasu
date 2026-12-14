@@ -1,0 +1,21 @@
+{
+  "name": "arbitrage-micro-sasu",
+  "version": "1.0.0",
+  "description": "Simulateur comparatif micro-entreprise et SASU",
+  "main": "index.js",
+  "scripts": {
+    "build": "esbuild src/payroll.js --bundle --format=esm --minify --outfile=dist/payroll.js",
+    "test": "node tests/simulation.test.mjs"
+  },
+  "keywords": [],
+  "dependencies": {
+    "esbuild": "0.28.2",
+    "modele-social": "11.1.0",
+    "publicodes": "1.10.4"
+  },
+  "type": "module",
+  "devDependencies": {
+    "jsdom": "31.3.0"
+  },
+  "private": true
+}

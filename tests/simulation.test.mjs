@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {calculate,ik,incomeTax} from '../dist/engine.js';
+const near=(a,b)=>assert.ok(Math.abs(a-b)<.01);
+near(ik(5000,5),3180);
+near(incomeTax(10000),0);
+const r=calculate({ca:80000,salaryInputMode:'net',salaryAmount:24000,spouseIncome:24000,spouseCash:26000,expenses:[{amount:6000,vat:20,recovery:100,scope:'both'}],vatMicro:true});
+near(r.sasu.netSalary,24000);
+near(r.sasu.profit,r.sasu.revenue-r.sasu.totalDeductions);
+near(r.sasu.available+r.sasu.retained,r.sasu.revenue-r.sasu.operatingExpenses-r.sasu.social-r.sasu.is-r.sasu.deltaTax);
+const scale=calculate({dividendTax:'scale'});
+near(scale.sasu.deductibleCSG,scale.sasu.dividends*.068);
+assert.throws(()=>calculate({employeeRate:150}));
+console.log('Tests simulation : OK');
